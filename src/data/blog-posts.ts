@@ -8,6 +8,7 @@ import imgOwasp from '@assets/owasp.webp';
 import imgPentesting from '@assets/pentesting.webp';
 import hacknetLogo from '@assets/HackNet-Logo.webp';
 import crtoBadge from '@assets/crto.webp';
+import imgCves from '@assets/mascota-cves.webp';
 import bodiesJson from './blog-bodies.json';
 
 const BODIES = bodiesJson as Record<string, string>;
@@ -39,6 +40,8 @@ export interface BlogPost {
   tags: string[];
   image?: ImageMetadata;
   imageUrl?: string;
+  /** false: la página existe pero no sale en la home ni en el índice del blog */
+  listed?: boolean;
   body: string;
 }
 
@@ -60,7 +63,92 @@ const damian: BlogAuthor = {
   linkedin: 'https://www.linkedin.com/in/dpmcyber/',
 };
 
+// Publicaciones de investigación de vulnerabilidades (CVEs) firmadas por el equipo
+const greenlock: BlogAuthor = {
+  name: 'GreenLock Cybersecurity',
+  role: 'Equipo de investigación de vulnerabilidades',
+  initials: 'GL',
+};
+
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: '4-cves-nacex-prestashop',
+    title: '4 CVEs descubiertos en el módulo de NACEX para PrestaShop',
+    excerpt:
+      'Durante una de nuestras auditorías de seguridad, identificamos cuatro vulnerabilidades en el módulo de NACEX para PrestaShop, incluyendo una de severidad crítica con CVSS 9.2. Las cuatro han sido publicadas oficialmente por INCIBE-CERT tras un proceso de divulgación responsable.',
+    category: 'Vulnerability Research',
+    publishedAt: '2026-12-14',
+    dateText: '14 de diciembre de 2026',
+    readTime: '5 min',
+    author: greenlock,
+    tags: ['CVE', 'INCIBE', 'PrestaShop', 'NACEX', 'divulgación responsable'],
+    image: imgCves,
+    body: BODIES['4-cves-nacex-prestashop'],
+  },
+  {
+    slug: 'cve-2026-144899',
+    title: 'CVE-2026-144899: Exposición de credenciales y datos de clientes en archivos de log',
+    excerpt:
+      'Análisis de CVE-2026-144899: el módulo NACEX para PrestaShop almacenaba credenciales API y datos de clientes en archivos de log accesibles sin autenticación. CVSS 9.2 Crítica.',
+    category: 'Vulnerability Research',
+    publishedAt: '2026-12-14',
+    dateText: '14 de diciembre de 2026',
+    readTime: '3 min',
+    author: greenlock,
+    tags: ['CVE', 'CWE-532', 'PrestaShop', 'NACEX', 'logs'],
+    image: imgCves,
+    // Análisis técnico enlazado desde el resumen: no aparece en los listados
+    listed: false,
+    body: BODIES['cve-2026-144899'],
+  },
+  {
+    slug: 'cve-2026-144897',
+    title: 'CVE-2026-144897: Inyección SQL ciega (boolean-based) en la gestión de pedidos',
+    excerpt:
+      'Análisis de CVE-2026-144897: inyección SQL ciega de tipo boolean-based en la gestión de pedidos del módulo NACEX para PrestaShop. CVSS 6.9 Media.',
+    category: 'Vulnerability Research',
+    publishedAt: '2026-12-14',
+    dateText: '14 de diciembre de 2026',
+    readTime: '3 min',
+    author: greenlock,
+    tags: ['CVE', 'CWE-89', 'SQL injection', 'PrestaShop', 'NACEX'],
+    image: imgCves,
+    // Análisis técnico enlazado desde el resumen: no aparece en los listados
+    listed: false,
+    body: BODIES['cve-2026-144897'],
+  },
+  {
+    slug: 'cve-2026-144898',
+    title: 'CVE-2026-144898: Inyección SQL ciega (time-based) en la gestión del carrito',
+    excerpt:
+      'Análisis de CVE-2026-144898: inyección SQL ciega basada en tiempo en la gestión del carrito del módulo NACEX para PrestaShop. CVSS 6.9 Media.',
+    category: 'Vulnerability Research',
+    publishedAt: '2026-12-14',
+    dateText: '14 de diciembre de 2026',
+    readTime: '3 min',
+    author: greenlock,
+    tags: ['CVE', 'CWE-89', 'SQL injection', 'PrestaShop', 'NACEX'],
+    image: imgCves,
+    // Análisis técnico enlazado desde el resumen: no aparece en los listados
+    listed: false,
+    body: BODIES['cve-2026-144898'],
+  },
+  {
+    slug: 'cve-2026-144900',
+    title: 'CVE-2026-144900: Cross-site scripting (XSS) reflejado',
+    excerpt:
+      'Análisis de CVE-2026-144900: cross-site scripting reflejado en el módulo NACEX para PrestaShop. Cómo funciona, qué puede conseguir un atacante y cómo prevenirlo. CVSS 5.1 Media.',
+    category: 'Vulnerability Research',
+    publishedAt: '2026-12-14',
+    dateText: '14 de diciembre de 2026',
+    readTime: '4 min',
+    author: greenlock,
+    tags: ['CVE', 'CWE-79', 'XSS', 'PrestaShop', 'NACEX'],
+    image: imgCves,
+    // Análisis técnico enlazado desde el resumen: no aparece en los listados
+    listed: false,
+    body: BODIES['cve-2026-144900'],
+  },
   {
     slug: 'agentic-ai-nueva-amenaza-ciberseguridad-empresas',
     title: 'Agentic AI: La Nueva Arma Ofensiva que Ninguna Empresa Española Está Viendo Venir',
@@ -124,6 +212,11 @@ export function getSortedPosts(): BlogPost[] {
   return [...BLOG_POSTS].sort(
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
   );
+}
+
+/** Publicaciones que salen en la home y en el índice del blog (sin los análisis de cada CVE). */
+export function getListedPosts(): BlogPost[] {
+  return getSortedPosts().filter((p) => p.listed !== false);
 }
 
 export function getPost(slug: string): BlogPost | undefined {

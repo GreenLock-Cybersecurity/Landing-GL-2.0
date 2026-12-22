@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import { getSortedPosts } from '@data/blog-posts';
+import { getListedPosts } from '@data/blog-posts';
 
-const posts = getSortedPosts();
+const posts = getListedPosts();
 const [featured, ...rest] = posts;
 
 // Category filters (in order of appearance)

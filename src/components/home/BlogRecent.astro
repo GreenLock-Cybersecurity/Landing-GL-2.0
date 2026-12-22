@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
-import { getSortedPosts } from '@data/blog-posts';
+import { getListedPosts } from '@data/blog-posts';
 
 // Latest 3 posts (hardcoded data, no CMS)
-const posts = getSortedPosts().slice(0, 3).map((p) => ({
+const posts = getListedPosts().slice(0, 3).map((p) => ({
   title: p.title,
   excerpt: p.excerpt,
   category: p.category,
